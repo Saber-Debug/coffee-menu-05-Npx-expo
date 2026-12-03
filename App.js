@@ -4,20 +4,21 @@ import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
 export default function App() {
   return (
     <View style={styles.container}>
-      {/* ===== ส่วนหัวร้าน (ขั้นที่ 2) ===== */}
+
       <View style={styles.header}>
         <Image source={require('./assets/icon.png')} style={styles.logo} />
         <View>
           <Text style={styles.shopName}>NC Coffee</Text>
-          <Text style={styles.slogan}>กาแฟสดหน้าวิทยาลัย</Text>
+          <Text style={styles.slogan}>กาแฟสดหน้ามหาวิทยาลัย</Text>
         </View>
       </View>
 
-      {/* ===== รายการเมนู (ขั้นที่ 3–4) ===== */}
       <ScrollView contentContainerStyle={styles.list}>
+
         <View style={styles.card}>
           <Text style={styles.emoji}>☕</Text>
           <View style={styles.info}>
+            <Text style={styles.badge}>ขายดี</Text>
             <Text style={styles.name}>อเมริกาโน่</Text>
             <Text style={styles.detail}>กาแฟดำ เข้มข้น หอมกรุ่น</Text>
           </View>
@@ -50,9 +51,25 @@ export default function App() {
           </View>
           <Text style={styles.price}>40 ฿</Text>
         </View>
-      </ScrollView>
 
-      {/* ===== ส่วนท้าย (ขั้นที่ 5) ===== */}
+        <View style={styles.card}>
+          <Text style={styles.emoji}>🧋</Text>
+          <View style={styles.info}>
+            <Text style={styles.name}>ชานมไข่มุก</Text>
+            <Text style={styles.detail}>ชานมหอม ไข่มุกเหนียวนุ่ม</Text>
+          </View>
+          <Text style={styles.price}>55 ฿</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.emoji}>🍓</Text>
+          <View style={styles.info}>
+            <Text style={styles.name}>สตรอว์เบอร์รีโซดา</Text>
+            <Text style={styles.detail}>เปรี้ยวหวาน ซ่าสดชื่น</Text>
+          </View>
+          <Text style={styles.price}>45 ฿</Text>
+        </View>
+      </ScrollView>
       <Text style={styles.footer}>เปิดทุกวัน 07:00 – 16:00 น.</Text>
       <StatusBar style="light" />
     </View>
@@ -123,5 +140,17 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     padding: 16,
     color: '#8D6E63',
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#D32F2F',
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: 'bold',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 8,
+    overflow: 'hidden',
+    marginBottom: 4,
   },
 });
